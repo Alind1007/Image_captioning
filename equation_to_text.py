@@ -269,6 +269,19 @@ class MathToSpeech:
 
     def process_latex_equation(self, latex_code):
         """Convert LaTeX equation to spoken English."""
+        # Prefer explicit scope markers for nested fractions and scripts.
+        # Keep the original vocabulary for commands outside the reader's subset.
+        try:
+            from mathphrase import MathError, speak
+        except ModuleNotFoundError as exc:
+            if exc.name != "mathphrase":
+                raise
+        else:
+            try:
+                return speak(latex_code)
+            except MathError:
+                pass
+
         # Remove LaTeX math mode delimiters
         latex_code = re.sub(r"^\$|\$$", "", latex_code)
         latex_code = re.sub(r"^\\\(|\\\)$", "", latex_code)
