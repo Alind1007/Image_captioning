@@ -3,7 +3,7 @@
 
 ### Optional structured equation readings
 
-To hear where a fraction, power or root ends, install the Mathphrase 0.1.0 wheel in the same Python environment as the OCR pipeline.
+To hear where a fraction, power or root ends, download the [Mathphrase 0.1.0 wheel](https://github.com/Alind1007/mathphrase/releases/tag/v0.1.0). Run these commands from the download folder in the same Python environment as the OCR pipeline.
 
 ```sh
 python -m pip install ./mathphrase-0.1.0-py3-none-any.whl
