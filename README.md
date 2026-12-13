@@ -1,6 +1,18 @@
 
 # ♿ AI-Powered Document Accessibility & Speech Generation
 
+### Optional structured equation readings
+
+To hear where a fraction, power or root ends, install the Mathphrase 0.1.0 wheel in the same Python environment as the OCR pipeline.
+
+```sh
+python -m pip install ./mathphrase-0.1.0-py3-none-any.whl
+python -m mathphrase 'x^2+y'
+python -m mathphrase 'x^{2+y}'
+```
+
+The first reads “x squared plus y”. The second reads “x to the power of 2 plus y end power”. The original converter remains the fallback when Mathphrase is absent or encounters unsupported syntax. The optional package is separately licensed and produces text for the existing speech stage.
+
 ### Making Knowledge Accessible to Everyone Through Artificial Intelligence
 
 An open-source assistive technology project exploring how Artificial Intelligence can transform documents containing text, images, diagrams, and mathematical equations into meaningful spoken content.
