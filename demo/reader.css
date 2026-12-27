@@ -1,0 +1,80 @@
+[data-notation] {
+  font-size: 1.8rem;
+  overflow: auto;
+  padding: 10px 5px;
+  text-align: center;
+  min-height: 60px;
+}
+[data-equation] output {
+  display: block;
+  font: italic 1.4rem/1.35 var(--serif, Georgia, serif);
+  text-align: center;
+  padding: 10px 0;
+  color: var(--ink, #112c42);
+}
+[data-equation] [role="status"]:not(:empty) {
+  font-size: 14px;
+  padding-top: 10px;
+}
+.tree {
+  overflow: auto;
+  color: #186363;
+}
+.tree ul {
+  display: flex;
+  justify-content: center;
+  min-width: max-content;
+  position: relative;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.tree li {
+  text-align: center;
+  padding: 12px 4px 0;
+  position: relative;
+}
+.tree li span {
+  display: inline-block;
+  background: #e0eeea;
+  padding: 3px 9px;
+  border-radius: 5px;
+  font: 13px/1.25 monospace;
+}
+.tree ul ul:before,
+.tree li:before,
+.tree li:after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  border-left: 1px solid #639592;
+  height: 12px;
+}
+.tree ul ul {
+  padding-top: 10px;
+}
+.tree li:after {
+  left: 0;
+  width: 100%;
+  border-top: 1px solid #639592;
+  border-left: none;
+}
+.tree li:first-child:after {
+  left: 50%;
+  width: 50%;
+}
+.tree li:last-child:after {
+  width: 50%;
+}
+.tree li:only-child:after,
+.tree > ul > li:before {
+  display: none;
+}
+.tree > ul > li {
+  padding-top: 0;
+}
+.tree > ul > li > span {
+  background: #f6ded1;
+  color: #8e3518;
+}

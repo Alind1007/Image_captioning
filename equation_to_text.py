@@ -278,7 +278,15 @@ class MathToSpeech:
                 raise
         else:
             try:
-                return speak(latex_code)
+                try:
+                    if not re.search(r"[{}^_]", latex_code):
+                        return speak(latex_code)
+                    return speak(latex_code, style="structured")
+                except TypeError as exc:
+                    # Earlier releases used structured readings by default.
+                    if "unexpected keyword argument" not in str(exc) or "style" not in str(exc):
+                        raise
+                    return speak(latex_code)
             except MathError:
                 pass
 

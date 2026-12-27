@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  />
+  <title>AudioEase · Listen to an equation</title>
+  <link rel="stylesheet" href="reader.css" />
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 10vh auto;
+      width: min(560px, 90%);
+      background: #fcf8ef;
+      color: #112c42;
+      font: 17px/1.5 system-ui;
+    }
+    h1 {
+      font: 52px Georgia;
+      margin: 0;
+    }
+    input,
+    button {
+      font: inherit;
+      border: 1px solid #a6aca7;
+      padding: 0.55em;
+      border-radius: 8px;
+      background: white;
+      color: inherit;
+    }
+    button {
+      cursor: pointer;
+    }
+    button:hover {
+      border-color: #ab4623;
+    }
+    .solid {
+      background: #102b42;
+      color: white;
+    }
+    input {
+      flex: 1;
+      min-width: 0;
+    }
+    .inline,
+    .choices {
+      display: flex;
+      gap: 6px;
+      margin: 10px 0;
+    }
+    .choices {
+      flex-wrap: wrap;
+      font-size: 14px;
+    }
+    a {
+      color: #a7411c;
+    }
+  </style>
+  <h1>AudioEase</h1>
+  <p>
+    Can you hear where the square root ends? Switch between the first two
+    equations and listen for “end root”.
+  </p>
+  <div data-equation>
+    <label for="equation">Equation in LaTeX</label>
+    <div class="inline">
+      <input
+        id="equation"
+        value="\sqrt{x+y}"
+        autocomplete="off"
+        spellcheck="false"
+        maxlength="120"
+      /><button class="solid" data-play>▶ Listen</button>
+    </div>
+    <div class="choices">
+      <button data-example>√x + y</button><button data-example>√(x + y)</button
+      ><button data-example>(a+b) / c</button
+      ><button data-example>Power</button>
+    </div>
+    <div data-notation></div>
+    <div class="tree"><ul data-parts aria-label="Expression tree"></ul></div>
+    <output for="equation"></output>
+    <div role="status"></div>
+  </div>
+  <p>
+    Uses your device’s English voice. Four example recordings are included for
+    browsers without a local voice.
+  </p>
+  <a href="https://github.com/Alind1007/mathphrase">Explore Mathphrase ↗</a>
+  <script src="mathphrase.min.js"></script>
+  <script type="module" src="reader.js"></script>
+</html>
