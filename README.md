@@ -2,7 +2,7 @@
 
 A document reader for scientific papers, built by Alind Sharma and Atrishi Jha. AudioEase combines OCR, image captions and spoken math so a listener can follow material that plain text extraction misses.
 
-**[Try an equation in your browser](https://alind1007.github.io/ai/projects/audioease/)** · [See the pipeline](docs/uml1.jpg) · [Read the project notes](docs/project-notes.md)
+**[Get the local equation demo](demo/)** · [See the pipeline](docs/uml1.jpg) · [Read the project notes](docs/project-notes.md)
 
 ## Can you hear where a root ends?
 
