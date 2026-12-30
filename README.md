@@ -25,6 +25,27 @@ The browser demo isolates equation reading. The full research code depends on lo
 
 ## Test the equation adapter
 
-Run `python -m unittest test_equation_reading` with [Mathphrase](https://github.com/Alind1007/mathphrase) available on the Python path for all adapter tests. The tests mock the OCR dependencies. With Mathphrase absent or unsupported syntax, the adapter falls back to the original reader.
+From the repository root, use Python 3.10+ and Git to test the same Mathphrase revision used in the demo. The tests mock the OCR libraries so you can check the readings without downloading model weights.
+
+```sh
+python -m venv .venv
+. .venv/bin/activate
+python -m pip install "git+https://github.com/Alind1007/mathphrase.git@02e70aa49fd062013c32d29e9f34c894bf83a11a"
+python -m unittest -v test_equation_reading
+```
+
+On Windows PowerShell, activate the environment with `.venv\Scripts\Activate.ps1`. All three tests should run. Two are skipped if Mathphrase is missing. The adapter falls back to the original reader when Mathphrase is unavailable or cannot parse a command.
+
+## Resources for the full PDF reader
+
+The prototype loads models and opens an audio device at startup. Check these dependencies before running `python main.py` and choosing a document from the menu.
+
+| Stage | Local requirements | Models and resources |
+| --- | --- | --- |
+| PDF and equations | PyMuPDF, Pillow, NumPy, pytesseract, EasyOCR, pix2tex, num2words | Tesseract executable on your path, EasyOCR and LaTeX-OCR weights |
+| Figures | PyTorch, torchvision, Transformers, Matplotlib, Requests | `Salesforce/blip-image-captioning-base` and `gpt2` |
+| Speech | Transformers, PyTorch, SoundFile, pygame and a working audio output | `microsoft/speecht5_tts`, `Atrishi/speecht5_tts_voxpopuli_nl`, `microsoft/speecht5_hifigan` and `facebook/mms-tts-eng` |
+
+The first run may need internet access to download checkpoints. The research environment has no pinned dependency set. The adapter tests cover equation wording only. Check OCR, captions and audio separately against a known PDF.
 
 See [workflow notes](docs/Workflow.txt), the [presentation](docs/presentation.pptx) and the [second system diagram](docs/uml2.jpg).
